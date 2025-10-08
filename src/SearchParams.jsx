@@ -24,7 +24,7 @@ const SearchParams = () => {
       const response = await fetch(URL + "/pets");
       const data = await response.json();
 
-      const uniqueAnimals = [...new Set(data.map((pet) => pet.animal))];
+      const uniqueAnimals = [...new Set(data.pets.map((pet) => pet.animal))];
       setAnimals(uniqueAnimals);
     } catch (err) {
       setError(err.message);
